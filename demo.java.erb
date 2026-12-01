@@ -1,0 +1,25 @@
+package example;
+
+public class PinMeasure {
+  public void run() {
+% if dut.sub_blocks_array.size > 1
+    % dut.sub_blocks_array.each do |block|
+      % next unless block.enabled?
+      // Java comment, with ERB output: <%= block.name %>
+      String pin = "<%= block.name %>";
+      if (!pin.isEmpty()) {
+        measure(pin); // Java block, not a Ruby block.
+      }
+    % end
+% else
+    measure("default");
+% end
+
+<%# ERB comment: if end %>
+<% if dut.enabled? -%>
+    measure("enabled");
+<% end -%>
+  }
+
+  private void measure(String pin) {}
+}

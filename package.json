@@ -1,0 +1,86 @@
+{
+  "name": "erb-block-lens",
+  "displayName": "ERB Block Lens",
+  "description": "Cool Java and warm Ruby region tints for Java ERB templates.",
+  "version": "0.3.0",
+  "publisher": "Dingyunjie",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "erbBlockLens.jump",
+        "title": "ERB Block Lens: Jump to Matching Block Boundary"
+      }
+    ],
+    "languages": [
+      {
+        "id": "java-erb",
+        "aliases": [
+          "Java ERB",
+          "java-erb"
+        ],
+        "extensions": [
+          ".java.erb"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "java-erb",
+        "scopeName": "source.java.erb",
+        "path": "./syntaxes/java-erb.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.java.erb": "java",
+          "meta.embedded.line.ruby.erb": "ruby",
+          "meta.embedded.block.ruby.erb": "ruby"
+        },
+        "tokenTypes": {
+          "meta.embedded.line.ruby.erb": "other",
+          "meta.embedded.block.ruby.erb": "other"
+        }
+      }
+    ],
+    "colors": [
+      {
+        "id": "erbBlockLens.javaBackground",
+        "description": "Cool background tint for Java regions.",
+        "defaults": {
+          "light": "#2869C519",
+          "dark": "#6DA9F221",
+          "highContrast": "#65ABFF24",
+          "highContrastLight": "#2059CB27"
+        }
+      },
+      {
+        "id": "erbBlockLens.rubyBackground",
+        "description": "Warm background tint for Ruby and ERB regions.",
+        "defaults": {
+          "light": "#CB650033",
+          "dark": "#F5A33B40",
+          "highContrast": "#FFAF5046",
+          "highContrastLight": "#B7520049"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "ERB Block Lens",
+      "properties": {
+        "erbBlockLens.regionTints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show different background tints for Java and Ruby regions in Java ERB templates."
+        }
+      }
+    }
+  },
+  "categories": [
+    "Programming Languages"
+  ]
+}
